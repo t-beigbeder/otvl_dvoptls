@@ -25,7 +25,7 @@ locals {
 }
 module "instances" {
   source         = "../../../../modules/instances"
-  ext_net_id     = var.ext_net_id
+  priv_net_id     = var.priv_net_id
   external_sg_id = var.vlts_sg_id
   ssh_key_name   = var.ssh_key_name
   ssh_pub        = var.ssh_pub

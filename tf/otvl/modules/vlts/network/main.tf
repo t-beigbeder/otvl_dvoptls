@@ -6,8 +6,8 @@ terraform {
   }
 }
 
-data "openstack_networking_network_v2" "ext_net" {
-  name = var.ext_net_name
+data "openstack_networking_network_v2" "priv_net" {
+  name = var.priv_net_name
 }
 
 resource "openstack_networking_secgroup_v2" "ext" {

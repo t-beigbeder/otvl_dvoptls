@@ -2,8 +2,8 @@
 # REQUIRED PARAMETERS
 # You must provide a value for each of these parameters.
 # ---------------------------------------------------------------------------------------------------------------------
-variable "ext_net_id" {
-  description = "The external network id"
+variable "priv_net_id" {
+  description = "The private network id"
   type        = string
 }
 variable "vlts_sg_id" {

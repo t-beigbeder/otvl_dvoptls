@@ -13,7 +13,7 @@ resource "openstack_compute_keypair_v2" "this" {
 
 resource "openstack_networking_port_v2" "ext" {
   count = length(var.instances_attrs)
-  network_id = var.ext_net_id
+  network_id = var.priv_net_id
   security_group_ids = [
     var.external_sg_id
   ]

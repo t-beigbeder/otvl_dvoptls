@@ -2,8 +2,8 @@
 # REQUIRED PARAMETERS
 # You must provide a value for each of these parameters.
 # ---------------------------------------------------------------------------------------------------------------------
-variable "ext_net_name" {
-  description = "The name of the external network"
+variable "priv_net_name" {
+  description = "The name of the private network"
   type        = string
 }
 variable "vlts_sg_name" {
