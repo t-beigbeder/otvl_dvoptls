@@ -28,6 +28,8 @@
   - otvl_dvoptls
   - otvl_blog
   - otvl_adq
+  - otvl_dstr
+  - otvl_pdp
   loop_control:
     loop_var: current_item
 
@@ -78,12 +80,17 @@
   - image: "{{ cv.ows_sync_image }}"
     do_build: "{{cv.ows_build | default(false) }}"
     dkb_cmd_dir: otvl_dvoptls/docker/ows_sync
+  - image: "{{ cv.pg_cli.image }}"
+    do_build: "{{cv.pg_cli_build | default(false) }}"
+    dkb_cmd_dir: otvl_dvoptls/docker/pg_cli
   - image: "{{ cv.dv_ops.image }}"
     do_build: "{{cv.dv_ops_build | default(false) }}"
     dkb_cmd_dir: otvl_dvoptls/docker/dv_ops
+    dkb_add_args: "--build-arg VDASURL={{ cv.vdasync.release_url }}"
   - image: "{{ cv.dv_dev_tools.image }}"
     do_build: "{{cv.dv_ops_build | default(false) }}"
     dkb_cmd_dir: otvl_dvoptls/docker/dv_dev_tools
+    dkb_add_args: "--build-arg VDASURL={{ cv.vdasync.release_url }}"
   - image: "{{ cv.k8s_clients.image }}"
     do_build: "{{cv.ide_build | default(false) }}"
     dkb_cmd_dir: otvl_dvoptls/docker/k8s_clients
@@ -94,5 +101,8 @@
     do_build: "{{cv.ide_build | default(false) }}"
     dkb_cmd_dir: otvl_dvoptls/docker/dv_cs
     dkb_add_args: "--build-arg CSV={{ cv.dv_ide.image.upstream_version }} --build-arg K8S_CLIENTS_IMAGE={{ cv.ctr.ingress_host }}/{{ cv.k8s_clients.image }} --build-arg DV_DEV_TOOLS_IMAGE={{ cv.ctr.ingress_host }}/{{ cv.dv_dev_tools.image }}"
+  - image: "{{ cv.workflow_task.image }}"
+    do_build: "{{cv.workflow_build | default(false) }}"
+    dkb_cmd_dir: otvl_dstr/c01-general
   loop_control:
     loop_var: current_item

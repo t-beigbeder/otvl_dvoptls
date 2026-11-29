@@ -20,6 +20,7 @@
   - name: Define var for non-root remote_user
     set_fact:
       remote_user_home: "{{ ansible_env.HOME }}"
+      remote_user: "{{ ansible_user_id }}"
   tags: always
 
 - hosts: all
@@ -28,6 +29,14 @@
   roles:
     - hostconfig
   tags: hc
+
+- hosts: sk3s_group
+  gather_facts: False
+  become: true
+  roles:
+    - role: roles/services/vdaserver
+      when: otvl_meta.k3s_server | default(false)
+  tags: vda
 
 - hosts: docker_run_group
   gather_facts: False
@@ -101,6 +110,14 @@
     - role: roles/services/dv_ide
       when: otvl_meta.dv_ide | default(false)
   tags: dv
+
+- hosts: sk3s_group
+  gather_facts: False
+  become: false
+  roles:
+    - role: roles/services/argo_wfs
+      when: otvl_meta.argo_wfs | default(false)
+  tags: aw
 
 - hosts: images_builder_group
   gather_facts: False
