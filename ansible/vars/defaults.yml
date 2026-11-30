@@ -65,8 +65,8 @@ dv:
   traefik:
     image: "traefik:v3.4"
   vdasync:
-    release_url: "https://github.com/t-beigbeder/vdasync/releases/download/v1.10.1/vdasync-linux-amd64-v1.10.1.tgz"
-    sha: "640c36d24a78a256301443989645a4a3104c8b9d8187e797ce8bafa8d9578b81"
+    release_url: "https://github.com/t-beigbeder/vdasync/releases/download/v1.12.1/vdasync-linux-amd64-v1.12.1.tgz"
+    sha: "0630f7e42bf056d7dfb29858b25a3f36246caed21b0e76f1a206ee7a59addc12"
     server_fqdn: vdaserver.example.com
     server_port: 443
     tserver_fqdn: vdatserver.example.com
