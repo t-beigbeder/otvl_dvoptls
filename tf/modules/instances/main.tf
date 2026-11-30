@@ -11,12 +11,16 @@ resource "openstack_compute_keypair_v2" "this" {
   public_key = var.ssh_pub
 }
 
-resource "openstack_networking_port_v2" "ext" {
+resource "openstack_networking_port_v2" "this" {
   count = length(var.instances_attrs)
   network_id = var.priv_net_id
   security_group_ids = [
     var.external_sg_id
   ]
+  fixed_ip {
+    subnet_id = var.priv_subnet_id
+    ip_address = var.instances_attrs[count.index].ip_address
+  }
   admin_state_up = "true"
 }
 
@@ -29,7 +33,7 @@ resource "openstack_compute_instance_v2" "instances" {
   user_data   = var.instances_attrs[count.index].user_data
   security_groups = []
   network {
-    port = openstack_networking_port_v2.ext[count.index].id
+    port = openstack_networking_port_v2.this[count.index].id
   }
   metadata = {
     "groups"    = var.instances_attrs[count.index].groups

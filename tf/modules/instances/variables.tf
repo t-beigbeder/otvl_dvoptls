@@ -6,6 +6,10 @@ variable "priv_net_id" {
   description = "The private network id"
   type        = string
 }
+variable "priv_subnet_id" {
+  description = "The private subnet id"
+  type        = string
+}
 variable "external_sg_id" {
   description = "external sg id"
   type        = string
@@ -26,6 +30,7 @@ variable "instances_attrs" {
     otvl_meta     = string
     image_name    = string
     flavor_name   = string
+    ip_address    = string
     is_sync_server = optional(bool, false)
     has_add_storage = optional(bool, false)
     add_disk_size = optional(number, 0)
