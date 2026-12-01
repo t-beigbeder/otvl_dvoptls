@@ -12,7 +12,7 @@ output "ipv4s" {
 }
 output "macs" {
   value = [
-    for i in openstack_compute_instance_v2.instances :[
+    for i in openstack_compute_instance_v2.instances : [
       for n in i.network : n.mac
     ]
   ]

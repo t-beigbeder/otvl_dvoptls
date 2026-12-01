@@ -53,13 +53,13 @@ variable "vlts_port" {
 variable "instances_attrs" {
   description = "Attributes for instance to create"
   type = list(object({
-    name          = string
-    groups        = string
-    otvl_meta     = string
-    image_name    = string
-    flavor_name   = string
-    is_sync_server = optional(bool, false)
+    name            = string
+    groups          = string
+    otvl_meta       = string
+    image_name      = string
+    flavor_name     = string
+    is_sync_server  = optional(bool, false)
     has_add_storage = optional(bool, false)
-    add_disk_size = optional(number, 0)
+    add_disk_size   = optional(number, 0)
   }))
 }
