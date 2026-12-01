@@ -62,22 +62,27 @@ write_files:
   - content: |
       #!/bin/sh
       export CI_LHN=${tf_loc_hostname}
-      export CI_VLTS_PORT=${tf_proxy_port}
-      export CI_LIP4=FIXME
+      export CI_VLTS_PORT=9443
+      export CI_LIP4=10.29.29.10
       export CI_DOT_REPO=${tf_dot_repo}
       export CI_DOT_BRANCH=${tf_dot_branch}
       export HOME=/root
       echo `date`: command $0 is starting
       echo final > /root/clinit/persist/status
       apt-get install -y --no-install-recommends git virtualenv fail2ban python3-systemd nftables && \
+      cat /etc/hosts | grep -v $CI_LHN > /etc/hosts.new && echo $CI_LIP4 $CI_LHN >> /etc/hosts.new && mv /etc/hosts.new /etc/hosts && \
       mkdir -p /root/clinit /root/locgit && cd /root/locgit && \
+      rm -rf otvl_dvoptls && \
       git clone --single-branch --branch $CI_DOT_BRANCH $CI_DOT_REPO && \
-      cd otvl_dvoptls/vault_server && virtualenv /root/venv && \
-      /root/venv/bin/pip install -r requirements.txt && \
-      chmod 711 /root && chmod -R go+rX /root/venv /root/pki /root/locgit && chown -R sa-proxy:sa-proxy /root/pki && \
+      chmod 711 /root && chmod -R go+rX /root/locgit && \
+      curl -fL -o /tmp/vdasync-linux-amd64-v1.12.1.tgz https://github.com/t-beigbeder/vdasync/releases/download/v1.12.1/vdasync-linux-amd64-v1.12.1.tgz && \
+      tar xf /tmp/vdasync-linux-amd64-v1.12.1.tgz -C /usr/local/bin && \
+      mkdir -p /home/pocproxy7/.age /home/pocproxy7/eroot && \
+      chmod 700 /home/pocproxy7/.age /home/pocproxy7/eroot && \
+      chown -R sa-proxy:sa-proxy /home/pocproxy7 && \
       systemctl daemon-reload && \
-      systemctl enable proxy_server && \
-      systemctl start proxy_server && \
+      systemctl enable proxy_vdatserver && \
+      systemctl start proxy_vdatserver && \
       true || exit 1
       echo `date`: command $0 is exiting
       exit 0
@@ -90,20 +95,16 @@ write_files:
       [Service]
       User=sa-proxy
       Group=sa-proxy
-      Environment="PYTHONPATH=src"
-      ExecStart=/root/venv/bin/python -m vault_server \
-        --host 0.0.0.0 \
-        --log-config src/vault_server/log_config.yml \
-        -c /root/pki/srv.otvl.c.pem -k /root/pki/srv.otvl.k.pem \
-        --self-cert /root/pki/slf.otvl.c.pem --self-key /root/pki/slf.otvl.k.pem \
-        --cas /root/pki/fca.otvl.c.pem \
-        --pass-file /root/pki/pf
-      WorkingDirectory=/root/locgit/otvl_dvoptls/vault_server
+      ExecStart=/usr/local/bin/vdatserver -host pocproxy7 -port 9443 -log stderr \
+        -ageidf /home/pocproxy7/.age/age_tids -root /home/pocproxy7/eroot \
+        -cert /etc/vdasync/pocproxy7-cert.pem -key /etc/vdasync/pocproxy7-key.pem \
+        -clientca /etc/vdasync/poccca-cert.pem
+      WorkingDirectory=/home/pocproxy7
       Restart=always
       RestartSec=20s
       [Install]
       WantedBy=multi-user.target
-    path: /etc/systemd/system/proxy_server.service
+    path: /etc/systemd/system/proxy_vdatserver.service
     permissions: '0644'
   - content: |
       [DEFAULT]
@@ -120,19 +121,18 @@ write_files:
     path: /etc/fail2ban/jail.local
     permissions: '0644'
   - content: |
-      ${tf_pki_srv_c}
-    path: /root/pki/srv.otvl.c.pem
+      ${tf_proxy_cert}
+    path: /etc/vdasync/pocproxy7-cert.pem
   - content: |
-      ${tf_pki_srv_k}
-    path: /root/pki/srv.otvl.k.pem
+      ${tf_proxy_key}
+    path: /etc/vdasync/pocproxy7-key.pem
   - content: |
-      ${tf_pki_slf_c}
-    path: /root/pki/slf.otvl.c.pem
+      ${tf_cca_cert}
+    path: /etc/vdasync/poccca-cert.pem
   - content: |
-      ${tf_pki_slf_k}
-    path: /root/pki/slf.otvl.k.pem
-  - content: |
-      ${tf_pki_fca_c}
-    path: /root/pki/fca.otvl.c.pem
+      ${tf_proxy_age_tids}
+    path: /home/pocproxy7/.age/age_tids
+    permissions: '0400'
+    
 runcmd:
   - [ /root/bin/otvl_clinit.sh ]

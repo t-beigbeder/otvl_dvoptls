@@ -16,11 +16,10 @@ locals {
       tf_prik          = ""
       tf_proxy_hostname = ""
       tf_proxy_port     = var.proxy_port
-      tf_pki_srv_c = indent(6, file("${path.root}/pki_dir/test/srv.otvl.c.pem"))
-      tf_pki_srv_k = indent(6, file("${path.root}/pki_dir/test/srv.otvl.k.pem"))
-      tf_pki_slf_c = indent(6, file("${path.root}/pki_dir/test/slf.otvl.c.pem"))
-      tf_pki_slf_k = indent(6, file("${path.root}/pki_dir/test/slf.otvl.k.pem"))
-      tf_pki_fca_c = indent(6, file("${path.root}/pki_dir/test/fca.otvl.c.pem"))
+      tf_proxy_cert = indent(6, file("${path.root}/secrets/certs/pocproxy7-cert.pem"))
+      tf_proxy_key = indent(6, file("${path.root}/secrets/certs/pocproxy7-key.pem"))
+      tf_cca_cert = indent(6, file("${path.root}/secrets/certs/poccca-cert.pem"))
+      tf_proxy_age_tids = indent(6, file("${path.root}/secrets/hosts/pocproxy7/files/age_tids"))
     }))
 }
 module "instances" {
