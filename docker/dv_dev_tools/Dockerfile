@@ -22,6 +22,7 @@ RUN apt-get update \
     file \
     unzip \
     c-icap \
+    lsof \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /tmp
