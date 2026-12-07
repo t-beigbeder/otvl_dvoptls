@@ -121,7 +121,7 @@ destroy_test_vlts() {
 log $0 starting
 . $HOME/.osenvrc
 INGRESS="t-ctr t-alt-ctr t-alt-ctr-bis t-cs t-csg t-cs-bis t-cs-ter t-blog t-adq t-pdp t-rook-ceph t-awfs m-lbs"
-icmd "launch test vault server" launch_poc_vlts n
+icmd "launch poc vault server" launch_poc_vlts n
 log $0 that is enough for today
 exit 0
 icmd "provision test secrets" provision_test_vlts n
