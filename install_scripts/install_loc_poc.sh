@@ -9,9 +9,23 @@ sd=`dirname $rp`
 vrrd=`realpath $sd/..`
 vlrrd=`realpath $vrrd/lops_repo`
 
-launch_poc_vlts() {
-  log launch_poc_vlts
-  cd $vlrrd/tf/otvl/poc/vlts
+gen_dt_secrets() {
+  export PYTHONPATH=$vrrd/pyaes/src
+  for sf in *.enc.yaml ; do
+    sv=`basename $sf .enc.yaml`
+     sops -d $sf | $vrrd/pyaes/venv/bin/python -m pyaes -e -t dtsecrets/$sv.token -i - -o dtsecrets/$sv.yaml.enc
+     if [ $? -ne 0 ] ; then return 1 ; fi
+  done
+}
+
+launch_poc_proxy() {
+  log launch_poc_proxy
+  cd $vlrrd/tf/poc/proxy
+  gen_dt_secrets
+  if [ $? -ne 0 ] ; then
+    err "error generating deploy time secrets"
+    return 1
+  fi
   tofu apply # -auto-approve
   tofu output -json ipv4s
   vipv4s=`tofu output -json ipv4s | sed -e 's/.//' | sed -e 's/.$//' | sed -e 's/"//g'| sed -e 's/,/ /'`
@@ -121,7 +135,7 @@ destroy_test_vlts() {
 log $0 starting
 . $HOME/.osenvrc
 INGRESS="t-ctr t-alt-ctr t-alt-ctr-bis t-cs t-csg t-cs-bis t-cs-ter t-blog t-adq t-pdp t-rook-ceph t-awfs m-lbs"
-icmd "launch poc vault server" launch_poc_vlts n
+icmd "launch poc proxy server" launch_poc_proxy n
 log $0 that is enough for today
 exit 0
 icmd "provision test secrets" provision_test_vlts n
