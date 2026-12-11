@@ -27,25 +27,13 @@ launch_poc_proxy() {
     return 1
   fi
   tofu apply # -auto-approve
-  tofu output -json ipv4s
-  vipv4s=`tofu output -json ipv4s | sed -e 's/.//' | sed -e 's/.$//' | sed -e 's/"//g'| sed -e 's/,/ /'`
-  for vip in $vipv4s ; do
-    if [ -z "`echo $vip | fgrep 172.`" ] ; then
-      vip4=$vip
-      break
-    fi
-  done
-  if [ -z "$vip4" ] ; then
-    err "no IPv4 found"
-    return 1
-  fi
-  cat /etc/hosts | sed "s/.*pocvlts.otvl.org/${vip4} pocvlts.otvl.org/" > /tmp/t.$$
-  sudo su - -c bash -c "cp /tmp/t.$$ /etc/hosts"
-  grep $vip4 /etc/hosts
-  loop "test vault server first start" "wait_poc_vlts_1st" 10
-  log wait for unsecure server shutdown
-  cmd sleep 2
-  loop "test vault server restart" "wait_poc_vlts_rst" 10
+}
+
+assoc_float_ip_to_proxy() {
+  log assoc_float_ip_to_proxy
+  cmd openstack server add floating ip $PXS $FIP
+  if [ $? -ne 0 ] ; then return 1 ; fi
+  cmd ssh-keygen -f '/home/guest/.ssh/known_hosts' -R "$FIP"
 }
 
 wait_poc_vlts_1st() {
@@ -135,7 +123,10 @@ destroy_test_vlts() {
 log $0 starting
 . $HOME/.osenvrc
 INGRESS="t-ctr t-alt-ctr t-alt-ctr-bis t-cs t-csg t-cs-bis t-cs-ter t-blog t-adq t-pdp t-rook-ceph t-awfs m-lbs"
+FIP="141.94.116.173"
+PXS="poc-proxy"
 icmd "launch poc proxy server" launch_poc_proxy n
+icmd "associate floating IP $FIP to proxy server $PXS" assoc_float_ip_to_proxy n
 log $0 that is enough for today
 exit 0
 icmd "provision test secrets" provision_test_vlts n
