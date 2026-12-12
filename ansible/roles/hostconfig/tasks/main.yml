@@ -78,4 +78,12 @@
     group: root
     mode: 0644
 
+- name: Write rops ssh key
+  ansible.builtin.copy:
+    content: "{{ cv.ssh.rops.pri }}"
+    dest: /home/{{ ansible_env.USER }}/.ssh/id_rsa
+    owner: "{{ ansible_env.USER }}"
+    group: "{{ ansible_env.USER }}"
+    mode: 0600
+
 ###

@@ -9,6 +9,9 @@ dv:
     # fqdn: local-network-ip
     # eg:
     # t-sk3s-sv-loc: "172.25.0.7"
+  ssh:
+    rops:
+      pri: "ssh.rops.pri"
   containerd:
     release_url: "https://github.com/containerd/containerd/releases/download/v2.2.2/containerd-2.2.2-linux-amd64.tar.gz"
     sha: "2c08c99cbde73b3388c6d5da68e0bcaebc70c9174f2b14d785695e4401b3ede0"

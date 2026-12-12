@@ -35,7 +35,7 @@
   become: true
   roles:
     - role: roles/services/vdaserver
-      when: otvl_meta.k3s_server | default(false)
+      when: otvl_meta.vda_server | default(false)
   tags: vda
 
 - hosts: docker_run_group
@@ -71,8 +71,8 @@
   gather_facts: False
   become: false
   roles:
-    - role: roles/services/ctr
-      when: otvl_meta.k3s_server | default(false)
+    - role: roles/services/sysd_ctr
+      when: otvl_meta.ctr_server | default(false)
   tags: ctr
 
 - hosts: images_builder_group

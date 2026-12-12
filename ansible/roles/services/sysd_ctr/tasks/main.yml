@@ -1,0 +1,8 @@
+---
+# services/sysd_ctr/tasks/main.yml
+
+- name: Here services/sysd_ctr/tasks/main.yml
+  debug:
+    msg: "Here services/sysd_ctr/tasks/main.yml: cv is {{ cv }}, otvl_meta is {{ otvl_meta }}"
+
+###
