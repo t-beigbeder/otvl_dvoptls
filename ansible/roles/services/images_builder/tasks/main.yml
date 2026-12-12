@@ -22,6 +22,20 @@
     dest: /home/{{ ansible_env.USER }}/.config/.otvl/.secrets/ctr_password
     mode: 0600
 
+- name: Wait for build VM to show up
+  block:
+    - debug:
+        msg: "ssh -i /home/{{ ansible_env.USER }}/.ssh/id_ed_build {{ cv.build.ssh.user }}@{{ cv.build.vm }} ls locgit" 
+    - command:
+        cmd: "ssh -i /home/{{ ansible_env.USER }}/.ssh/id_ed_build {{ cv.build.ssh.user }}@{{ cv.build.vm }} ls locgit" 
+      register: wbvm
+      until: wbvm.rc == 0
+      delay: 30
+      retries: 10
+    - debug: var=wbvm.cmd
+    - debug: var=wbvm.stderr_lines
+    - debug: var=wbvm.stdout_lines
+
 - name: Loop over repositories to synchronize
   include_tasks: synchronize_repository.yml
   loop:
