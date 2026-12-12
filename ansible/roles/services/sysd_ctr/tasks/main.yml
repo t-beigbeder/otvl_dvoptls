@@ -28,6 +28,12 @@
     group: root
     mode: 0644
 
+- name: Create /etc/distribution/htpasswd
+  template:
+    src: "htpasswd"
+    dest: "/etc/distribution/htpasswd"
+    mode: 0644
+
 - name: Create a group sa-ctr
   ansible.builtin.group:
     name: "sa-ctr"

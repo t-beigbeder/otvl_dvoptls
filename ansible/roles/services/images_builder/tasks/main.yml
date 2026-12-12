@@ -39,9 +39,9 @@
 - name: Wait for container registry service to show up
   block:
     - debug:
-        msg: "curl --connect-timeout 10 http://poc-ctr.otvl.org:5000/v2/_catalog" 
+        msg: "curl -i --connect-timeout 10 http://{{ cv.build.vm }}:5000/v2/_catalog" 
     - command:
-        cmd: "curl --connect-timeout 10 http://poc-ctr.otvl.org:5000/v2/_catalog" 
+        cmd: "curl -i --connect-timeout 10 http://{{ cv.build.vm }}:5000/v2/_catalog" 
       register: wctr
       until: wctr.rc == 0
       delay: 30

@@ -68,6 +68,7 @@ dv:
     # login: everybody
     # password: knows
     # apr_credentials: "everybody:$apr1$hd/Cq048$bx71KTBads2TZYNhCVzja1"
+    # apr_B_credentials: "everybody:$2y$"
   traefik:
     image: "traefik:v3.4"
   vdasync:

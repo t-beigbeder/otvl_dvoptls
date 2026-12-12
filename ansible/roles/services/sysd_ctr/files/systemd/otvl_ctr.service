@@ -3,6 +3,7 @@ Description=CNCF Distribution Registry Server
 After=network.target
 
 [Service]
+Environment=OTEL_TRACES_EXPORTER=none
 Type=simple
 User=sa-ctr
 ExecStart=/usr/local/bin/registry serve /etc/distribution/config.yml
