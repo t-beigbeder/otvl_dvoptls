@@ -1,0 +1,13 @@
+[Unit]
+Description=CNCF Distribution Registry Server
+After=network.target
+
+[Service]
+Type=simple
+User=sa-ctr
+ExecStart=/usr/local/bin/registry serve /etc/distribution/config.yml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

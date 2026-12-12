@@ -42,6 +42,9 @@ dv:
   opentofu:
     release_url: "https://github.com/opentofu/opentofu/releases/download/v1.11.5/tofu_1.11.5_linux_amd64.tar.gz"
     sha: "e73868ab8abaca15d3c974dcf6a5e878860d6f2212867433aa3d8f2b43a492d9"
+  distribution:
+    release_url: "https://github.com/distribution/distribution/releases/download/v3.1.4/registry_3.1.4_linux_amd64.tar.gz"
+    sha: "e8bca42afb26203cab3c82dff2fafdc043d8d7e58e01171fa1726162a4f7d24e"
   cert_manager:
     release_url: "https://github.com/cert-manager/cert-manager/releases/download/v1.20.2/cert-manager.yaml"
     sha: "1ce11cae912adecc69e6bb623435fafc9ed21505f9efff98bd71d7b80f01db1f"

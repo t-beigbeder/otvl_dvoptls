@@ -1,8 +1,75 @@
 ---
 # services/sysd_ctr/tasks/main.yml
 
-- name: Here services/sysd_ctr/tasks/main.yml
-  debug:
-    msg: "Here services/sysd_ctr/tasks/main.yml: cv is {{ cv }}, otvl_meta is {{ otvl_meta }}"
+- name: Install distribution on the bastion host
+  include_role:
+    name: commons
+    tasks_from: install_from_ghr
+  vars:
+    url: "{{ cv.distribution.release_url }}"
+    tgz_name: "distribution.1.tgz"
+    sha: "{{ cv.distribution.sha }}"
+    binary_name: "registry"
+    binary_path: "."
+
+- name: Create distribution configuration directory
+  file:
+    path: "/etc/distribution"
+    state: directory
+    owner: root
+    group: root
+    mode: 0755
+
+- name: "Create /etc/distribution/config.yml"
+  copy:
+    src: "etc/config.yml"
+    dest: "/etc/distribution/config.yml"
+    owner: root
+    group: root
+    mode: 0644
+
+- name: Create a group sa-ctr
+  ansible.builtin.group:
+    name: "sa-ctr"
+    gid: "1500"
+
+- name: Create a user sa-ctr
+  ansible.builtin.user:
+    name: "sa-ctr"
+    uid: "1500"
+    group: "sa-ctr"
+    home: "/home/sa-ctr"
+    shell: /bin/bash
+
+- name: Create distribution storage directory
+  file:
+    path: "/var/lib/distribution"
+    state: directory
+    owner: sa-ctr
+    group: sa-ctr
+    mode: 0750
+
+
+- name: "Create otvl_ctr systemd service file"
+  copy:
+    src: systemd/otvl_ctr.service
+    dest: /etc/systemd/system/otvl_ctr.service
+    owner: root
+    group: root
+    mode: 0644
+  register: octrs_config
+
+- name: Create and run systemd service for otvl_ctr
+  block:
+    - name: Enable otvl_ctr systemd service
+      systemd:
+        name: "otvl_ctr"
+        enabled: yes
+    - name: Restart otvl_ctr systemd service
+      systemd:
+        name: "otvl_ctr"
+        state: restarted
+        daemon_reload: yes
+  when: octrs_config.changed
 
 ###

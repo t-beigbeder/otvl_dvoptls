@@ -36,6 +36,20 @@
     - debug: var=wbvm.stderr_lines
     - debug: var=wbvm.stdout_lines
 
+- name: Wait for container registry service to show up
+  block:
+    - debug:
+        msg: "curl --connect-timeout 10 http://poc-ctr.otvl.org:5000/v2/_catalog" 
+    - command:
+        cmd: "curl --connect-timeout 10 http://poc-ctr.otvl.org:5000/v2/_catalog" 
+      register: wctr
+      until: wctr.rc == 0
+      delay: 30
+      retries: 10
+    - debug: var=wctr.cmd
+    - debug: var=wctr.stderr_lines
+    - debug: var=wctr.stdout_lines
+
 - name: Loop over repositories to synchronize
   include_tasks: synchronize_repository.yml
   loop:
