@@ -75,19 +75,19 @@
       when: otvl_meta.ctr_server | default(false)
   tags: ctr
 
-- hosts: images_builder_group
-  gather_facts: False
-  become: false
-  roles:
-    - services/images_builder
-  tags: ib
-
 - hosts: build_server_group
   gather_facts: False
   become: true
   roles:
     - services/images_builder/server
   tags: bs
+
+- hosts: images_builder_group
+  gather_facts: False
+  become: false
+  roles:
+    - services/images_builder
+  tags: ib
 
 - hosts: sk3s_group
   gather_facts: False

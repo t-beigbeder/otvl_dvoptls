@@ -39,9 +39,9 @@
 - name: Wait for container registry service to show up
   block:
     - debug:
-        msg: "curl -i --connect-timeout 10 http://{{ cv.build.vm }}:5000/v2/_catalog" 
+        msg: "curl -i --connect-timeout 10 http://{{ cv.ctr.ingress_host }}:5000/v2/_catalog" 
     - command:
-        cmd: "curl -i --connect-timeout 10 http://{{ cv.build.vm }}:5000/v2/_catalog" 
+        cmd: "curl -i --connect-timeout 10 http://{{ cv.ctr.ingress_host }}:5000/v2/_catalog" 
       register: wctr
       until: wctr.rc == 0
       delay: 30
@@ -86,18 +86,6 @@
     - debug: var=wdns.cmd
     - debug: var=wdns.stderr_lines
     - debug: var=wdns.stdout_lines
-
-- name: Wait for letencrypt cert ready for CTR
-  block:
-    - debug:
-        msg: "python3 /home/{{ ansible_env.USER }}/locgit/otvl_dvoptls/pynsutil/wait_cert.py -u https://{{ cv.ctr.ingress_host }}"
-    - command:
-        cmd: "python3 /home/{{ ansible_env.USER }}/locgit/otvl_dvoptls/pynsutil/wait_cert.py -u https://{{ cv.ctr.ingress_host }}"
-      register: wctr
-    - debug: var=wctr.cmd
-    - debug: var=wctr.stderr_lines
-    - debug: var=wctr.stdout_lines
-
 
 - name: Loop over images to build
   include_tasks: build_image.yml
