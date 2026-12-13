@@ -28,9 +28,6 @@ data:
       routers:
         to-app:
           rule: "PathPrefix(`/`)"
-          middlewares:
-            - basic-auth
-            - https-header
           service: apache
       services:
         "apache":
