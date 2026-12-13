@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-proxy-cmap
+data:
+  "static-config.yml": |
+    global:
+      sendAnonymousUsage: true
+    log:
+      level: INFO
+    accessLog:
+      format: json
+      fields:
+        defaultMode: keep
+    providers:
+      file:
+        filename: /traefik/dynamic-conf.yml
+        watch: true
+    entryPoints:
+      web:
+        address: ':5000'
+        transport:
+          respondingTimeouts:
+            readTimeout: 360
+        
+  "dynamic-conf.yml": |
+    http:
+      routers:
+        to-app:
+          rule: "PathPrefix(`/`)"
+          middlewares:
+            - basic-auth
+            - https-header
+          service: apache
+      services:
+        "apache":
+          loadBalancer:
+            servers:
+              - url: "http://{{ .Release.Name }}-apache:80"

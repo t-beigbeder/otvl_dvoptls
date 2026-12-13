@@ -127,11 +127,10 @@
     - services/images_builder/mockup
   tags: ibm
 
-
 - hosts: sk3s_group
   gather_facts: False
   become: false
   roles:
     - role: roles/services/mockup
-      when: otvl_meta.dv_ide | default(false)
+      when: otvl_meta.mockups | default(false)
   tags: hlm

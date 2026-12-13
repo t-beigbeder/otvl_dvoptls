@@ -1,0 +1,10 @@
+images:
+  apache: httpd:2.4
+  traefik: traefik:v3.4.3
+resources:
+  requests:
+    cpu: "0.5"
+    memory: 512Mi
+ingress:
+  enabled: true
+  # host: otvl-ctr.example.com, defaults to <release-name>.example.com
