@@ -64,6 +64,7 @@ dv:
     # uid: 2001
     # fs_group: 2001
     # ingress_host: ctr.example.com
+    # address: ctr.example.com:5000
     # ingress_alt_host: alt-ctr.example.com
     # login: everybody
     # password: knows

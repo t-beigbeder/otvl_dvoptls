@@ -17,7 +17,7 @@
 - name: "{{ dkb_message }}"
   block:
     - command:
-        cmd: "{{ dkb_ssh_pfx }} {{ dkb_rdkb_path }} {{ dkb_cmd_dir }} {{ dkb_arg_dir | default('.') }} {{ docker_file | default('Dockerfile') }} {{ image }} {{ cv.ctr.ingress_host }} {{ cv.ctr.login }} {{ dkb_add_args | default('') }}"
+        cmd: "{{ dkb_ssh_pfx }} {{ dkb_rdkb_path }} {{ dkb_cmd_dir }} {{ dkb_arg_dir | default('.') }} {{ docker_file | default('Dockerfile') }} {{ image }} {{ cv.ctr.address }} {{ cv.ctr.login }} {{ dkb_add_args | default('') }}"
       register: dkb
       ignore_errors: true
     - debug: var=dkb.cmd

@@ -13,7 +13,7 @@
     dkb_message: "Build base image {{ current_item.image }}"
     dkb_cmd_dir: "{{ current_item.dkb_cmd_dir }}"
     dkb_add_args: "{{ current_item.dkb_add_args }}"
-    ctr_reg: "{{ cv.ctr.ingress_host }}"
+    ctr_reg: "{{ cv.ctr.address }}"
     image: "{{ current_item.image }}"
   when: "current_item.do_build | default(false)"
 

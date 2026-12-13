@@ -13,11 +13,11 @@
   block:
     - name: Set command line w/o dockerfile
       set_fact:
-        dkb_cmdline: "docker build {{ dkb_add_args | default('') }} -t {{ cv.ctr.ingress_host }}/{{ image }} {{ dkb_arg_dir | default('.') }}"
+        dkb_cmdline: "docker build {{ dkb_add_args | default('') }} -t {{ cv.ctr.address }}/{{ image }} {{ dkb_arg_dir | default('.') }}"
       when: docker_file | default("") == ""
     - name: Set command line with dockerfile
       set_fact:
-        dkb_cmdline: "docker build -f {{ docker_file }} {{ dkb_add_args | default('') }} -t {{ cv.ctr.ingress_host }}/{{ image }} {{ dkb_arg_dir | default('.') }}"
+        dkb_cmdline: "docker build -f {{ docker_file }} {{ dkb_add_args | default('') }} -t {{ cv.ctr.address }}/{{ image }} {{ dkb_arg_dir | default('.') }}"
       when: docker_file | default("") != ""
 
 - name: "{{ dkb_message }}"
@@ -30,20 +30,20 @@
     - debug: var=dkb.stderr_lines
     - debug: var=dkb.stdout_lines
 
-- name: "docker login {{ cv.ctr.ingress_host }}"
+- name: "docker login {{ cv.ctr.address }}"
   block:
     - command:
-        cmd: "docker login {{ cv.ctr.ingress_host }} -u {{ cv.ctr.login }} --password-stdin"
+        cmd: "docker login {{ cv.ctr.address }} -u {{ cv.ctr.login }} --password-stdin"
         stdin: "{{ cv.ctr.password }}"
       register: dkbl
     - debug: var=dkbl.cmd
     - debug: var=dkbl.stderr_lines
     - debug: var=dkbl.stdout_lines
 
-- name: "docker push {{ cv.ctr.ingress_host }}/{{ image }}"
+- name: "docker push {{ cv.ctr.address }}/{{ image }}"
   block:
     - command:
-        cmd: "docker push {{ cv.ctr.ingress_host }}/{{ image }}"
+        cmd: "docker push {{ cv.ctr.address }}/{{ image }}"
       register: dkbp
     - debug: var=dkbp.cmd
     - debug: var=dkbp.stderr_lines

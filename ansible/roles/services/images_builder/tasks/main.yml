@@ -25,9 +25,9 @@
 - name: Wait for build VM to show up
   block:
     - debug:
-        msg: "ssh -i /home/{{ ansible_env.USER }}/.ssh/id_ed_build {{ cv.build.ssh.user }}@{{ cv.build.vm }} ls locgit" 
+        msg: "ssh -i /home/{{ ansible_env.USER }}/.ssh/id_ed_build -o StrictHostKeyChecking=no {{ cv.build.ssh.user }}@{{ cv.build.vm }} ls locgit" 
     - command:
-        cmd: "ssh -i /home/{{ ansible_env.USER }}/.ssh/id_ed_build {{ cv.build.ssh.user }}@{{ cv.build.vm }} ls locgit" 
+        cmd: "ssh -i /home/{{ ansible_env.USER }}/.ssh/id_ed_build -o StrictHostKeyChecking=no {{ cv.build.ssh.user }}@{{ cv.build.vm }} ls locgit" 
       register: wbvm
       until: wbvm.rc == 0
       delay: 30
@@ -39,9 +39,9 @@
 - name: Wait for container registry service to show up
   block:
     - debug:
-        msg: "curl -i --connect-timeout 10 http://{{ cv.ctr.ingress_host }}:5000/v2/_catalog" 
+        msg: "curl -i --connect-timeout 10 http://{{ cv.ctr.address }}/v2/_catalog" 
     - command:
-        cmd: "curl -i --connect-timeout 10 http://{{ cv.ctr.ingress_host }}:5000/v2/_catalog" 
+        cmd: "curl -i --connect-timeout 10 http://{{ cv.ctr.address }}/v2/_catalog" 
       register: wctr
       until: wctr.rc == 0
       delay: 30
@@ -76,17 +76,6 @@
     dest: "{{ cv.build.ssh.user }}@{{ cv.build.vm }}:.config/.otvl/.secrets/ctr_password"
     private_key: "/home/{{ ansible_env.USER }}/.ssh/id_ed_build"
 
-- name: Wait for DNS update for CTR FQDN
-  block:
-    - debug:
-        msg: "python3 /home/{{ ansible_env.USER }}/locgit/otvl_dvoptls/pynsutil/wait_ns.py -l {{ ci_env.CI_LHN }}-ext -n {{ cv.ctr.ingress_host }}"
-    - command:
-        cmd: "python3 /home/{{ ansible_env.USER }}/locgit/otvl_dvoptls/pynsutil/wait_ns.py -l {{ ci_env.CI_LHN }}-ext -n {{ cv.ctr.ingress_host }}"
-      register: wdns
-    - debug: var=wdns.cmd
-    - debug: var=wdns.stderr_lines
-    - debug: var=wdns.stdout_lines
-
 - name: Loop over images to build
   include_tasks: build_image.yml
   loop:
@@ -116,7 +105,7 @@
   - image: "{{ cv.dv_ide.image.name }}:{{ cv.dv_ide.image.version }}"
     do_build: "{{cv.ide_build | default(false) }}"
     dkb_cmd_dir: otvl_dvoptls/docker/dv_cs
-    dkb_add_args: "--build-arg CSV={{ cv.dv_ide.image.upstream_version }} --build-arg K8S_CLIENTS_IMAGE={{ cv.ctr.ingress_host }}/{{ cv.k8s_clients.image }} --build-arg DV_DEV_TOOLS_IMAGE={{ cv.ctr.ingress_host }}/{{ cv.dv_dev_tools.image }}"
+    dkb_add_args: "--build-arg CSV={{ cv.dv_ide.image.upstream_version }} --build-arg K8S_CLIENTS_IMAGE={{ cv.ctr.address }}/{{ cv.k8s_clients.image }} --build-arg DV_DEV_TOOLS_IMAGE={{ cv.ctr.address }}/{{ cv.dv_dev_tools.image }}"
   - image: "{{ cv.workflow_task.image }}"
     do_build: "{{cv.workflow_build | default(false) }}"
     dkb_cmd_dir: otvl_dstr/c01-general
