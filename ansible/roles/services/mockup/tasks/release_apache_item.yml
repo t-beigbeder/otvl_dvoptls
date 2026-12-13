@@ -1,0 +1,16 @@
+---
+# services/mockup/tasks/release_apache_item.yml
+
+- name: Here services/mockup/tasks/release_apache_item.yml
+  include_role:
+    name: commons
+    tasks_from: helm_release
+  vars:
+    title: "mockup apache {{ current_item.release }}"
+    chart_sp: "mockup/apache"
+    vf_template_sp: "mockup/apache.yaml"
+    release_name: "{{ current_item.release }}"
+    uninstall: "{{ current_item.helm_uninstall | default(false) }}"
+  when: not current_item.skip_hdeploy | default(false)
+
+###

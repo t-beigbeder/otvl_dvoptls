@@ -7,4 +7,10 @@
   loop_control:
     loop_var: current_item
 
+- name: Loop over mockup apache items for release with helm
+  include_tasks: release_apache_item.yml
+  loop: "{{ cv.mockup.otvl_apache_services }}"
+  loop_control:
+    loop_var: current_item
+
 ###
