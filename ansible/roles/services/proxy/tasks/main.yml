@@ -1,0 +1,53 @@
+---
+# services/sysd_ctr/tasks/main.yml
+
+- name: Install traefik on the proxy host
+  include_role:
+    name: commons
+    tasks_from: install_from_ghr
+  vars:
+    url: "{{ cv.traefik.release_url }}"
+    tgz_name: "traefik.1.tgz"
+    sha: "{{ cv.traefik.sha }}"
+    binary_name: "traefik"
+    binary_path: "."
+
+- name: Create traefik configuration directory
+  file:
+    path: "/etc/traefik"
+    state: directory
+    mode: 0755
+
+- name: "Create /etc/traefik/static.yml"
+  copy:
+    src: "etc/static.yml"
+    dest: "/etc/traefik/static.yml"
+    mode: 0644
+
+- name: "Create /etc/traefik/dynamic.yml"
+  template:
+    src: "etc/dynamic.yml"
+    dest: "/etc/traefik/dynamic.yml"
+    mode: 0644
+
+- name: "Create otvl_proxy systemd service file"
+  copy:
+    src: systemd/otvl_proxy.service
+    dest: /etc/systemd/system/otvl_proxy.service
+    mode: 0644
+  register: opxys_config
+
+- name: Create and run systemd service for otvl_proxy
+  block:
+    - name: Enable otvl_proxy systemd service
+      systemd:
+        name: "otvl_proxy"
+        enabled: yes
+    - name: Restart otvl_proxy systemd service
+      systemd:
+        name: "otvl_proxy"
+        state: restarted
+        daemon_reload: yes
+  when: opxys_config.changed
+
+###

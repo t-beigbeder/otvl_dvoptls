@@ -30,6 +30,14 @@
     - hostconfig
   tags: hc
 
+- hosts: proxy_group
+  gather_facts: False
+  become: true
+  roles:
+    - role: roles/services/proxy
+      when: otvl_meta.proxy | default(false)
+  tags: pxy
+
 - hosts: sk3s_group
   gather_facts: False
   become: true
