@@ -1,11 +1,9 @@
 mirrors:
-  "{{ cv.ctr.ingress_host }}":
+  "{{ cv.ctr.address }}":
     endpoint:
-      - "https://{{ cv.ctr.ingress_host }}"
+      - "http://{{ cv.ctr.address }}"
 configs:
-  "{{ cv.ctr.ingress_host }}":
+  "{{ cv.ctr.address }}":
     auth:
       username: "{{ cv.ctr.login }}"
       password: "{{ cv.ctr.password }}"
-    tls:
-      insecure_skip_verify: {{ cv.ctr.skip_verify | default(false) }}
