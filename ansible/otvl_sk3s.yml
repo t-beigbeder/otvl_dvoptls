@@ -43,6 +43,7 @@
   become: true
   roles:
     - docker/run
+  tags: dk
 
 - hosts: sk3s_group
   gather_facts: False

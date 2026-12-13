@@ -28,4 +28,16 @@
     - docker-buildx-plugin
     install_recommends: no
 
+- name: "Create /etc/docker/daemon.json"
+  template:
+    src: "daemon.json"
+    dest: "/etc/docker/daemon.json"
+    mode: 0644
+
+- name: Restart docker systemd service
+  systemd:
+    name: "docker"
+    state: restarted
+    daemon_reload: yes
+
 ###
