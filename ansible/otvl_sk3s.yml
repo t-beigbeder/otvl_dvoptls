@@ -38,7 +38,7 @@
       when: otvl_meta.proxy | default(false)
   tags: pxy
 
-- hosts: sk3s_group
+- hosts: proxy_group
   gather_facts: False
   become: true
   roles:
