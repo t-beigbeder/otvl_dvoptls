@@ -6,7 +6,7 @@ images:
 nvidia: false
 resources:
   requests:
-    cpu: "2"
+    cpu: "1"
     memory: 1Gi
 host_aliases:
   # hostAliases:

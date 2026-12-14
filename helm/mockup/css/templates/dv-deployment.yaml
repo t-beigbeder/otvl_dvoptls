@@ -101,9 +101,6 @@ spec:
 {{- end }}
           - mountPath: /etc/vdasync
             name: vdasync-config-volume
-          - mountPath: /run/ds-pods-secrets
-            name: ds-pods-secrets-volume
-            readOnly: true
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           ports:
@@ -166,9 +163,6 @@ spec:
             path: plugin_key
           - key: plugin_cert
             path: plugin_cert
-      - name: ds-pods-secrets-volume
-        secret:
-          secretName: ds-pods-secrets
 {{- if .Values.tolerations }}
       tolerations:
         {{- toYaml .Values.tolerations | nindent 8 }}
