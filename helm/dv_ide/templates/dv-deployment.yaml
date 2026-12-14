@@ -87,6 +87,8 @@ spec:
             value: {{ .Values.user }}
           - name: HAS_NVIDIA
             value: {{ quote .Values.nvidia }}
+          - name: HASHED_PASSWORD
+            value: {{ .Values.sha_password }}
           command:
             - /usr/local/bin/tini
             - --

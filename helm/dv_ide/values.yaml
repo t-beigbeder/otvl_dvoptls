@@ -17,7 +17,7 @@ ingress:
   enabled: true
   # host: otvl-ctr.example.com, defaults to <release-name>.example.com
 user: dv-user
-apr_password: "$apr1$eh5iCNFs$VsvLPBjU0fkP.0ZURuZjo1"
+sha_password: "f0da106dad18279c5b3e82fe8749b89341af0e531bf79b46da2b5ecc67852b8d"
 sync_server: sync-server
 node_label: otvl-agent-value
 dns_resolv_content:
