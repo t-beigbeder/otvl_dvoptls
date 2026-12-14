@@ -14,5 +14,6 @@ RUN curl -fL https://github.com/coder/code-server/releases/download/v$CSV/code-s
   && ln -s /usr/local/lib/code-server-$CSV/bin/code-server /usr/local/bin/code-server
 
 COPY --from=kcb /usr/local/bin /usr/local/bin
+COPY entrypoint.sh /usr/local/bin/
 
 USER 2001
