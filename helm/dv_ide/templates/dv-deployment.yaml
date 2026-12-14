@@ -138,8 +138,6 @@ spec:
             - --bind-addr
             - "0.0.0.0:3000"
             - --disable-telemetry
-            - --auth
-            - "none"
             - --app-name
             - code-server-for-otvl
           volumeMounts:
