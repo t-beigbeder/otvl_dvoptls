@@ -104,7 +104,7 @@ dv:
     image:
       name: dv-cs
       upstream_version: "4.150.0" # don't prefix with v!
-      version: "4.150.0-p2"
+      version: "4.150.0-p3"
   postgres:
     image: postgres:18.1
   pg_cli:

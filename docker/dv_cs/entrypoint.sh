@@ -32,7 +32,7 @@ cd $HOME
 if [ ! -f .bashrc ] ; then
     cp /etc/skel/.bashrc .bashrc
 fi
-cmd ls -l .config/code-server/config.yaml
-cmd cat .config/code-server/config.yaml
+cmd ls -l .config/code-server/config.yaml || true
+cmd cat .config/code-server/config.yaml || true
 
 exec "$@"
