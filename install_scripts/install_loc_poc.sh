@@ -13,8 +13,8 @@ gen_dt_secrets() {
   export PYTHONPATH=$vrrd/pyaes/src
   for sf in *.enc.yaml ; do
     sv=`basename $sf .enc.yaml`
-     sops -d $sf | $vrrd/pyaes/venv/bin/python -m pyaes -e -t dtsecrets/$sv.token -i - -o dtsecrets/$sv.yaml.enc
-     if [ $? -ne 0 ] ; then return 1 ; fi
+    sops -d $sf | $vrrd/pyaes/venv/bin/python -m pyaes -e -t dtsecrets/$sv.token -i - -o dtsecrets/$sv.yaml.enc
+    if [ $? -ne 0 ] ; then return 1 ; fi
   done
 }
 
