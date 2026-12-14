@@ -19,7 +19,7 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name:  {{ .Release.Name }}-proxy
+                name:  {{ .Release.Name }}-dv
                 port:
-                  number: 5000
+                  number: 3000
 {{- end }}

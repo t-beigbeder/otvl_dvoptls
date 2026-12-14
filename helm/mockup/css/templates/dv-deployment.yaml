@@ -62,6 +62,8 @@ spec:
             value: {{ .Values.user }}
           - name: HAS_NVIDIA
             value: {{ quote .Values.nvidia }}
+          - name: HASHED_PASSWORD
+            value: {{ .Values.sha_password }}
 {{- if .Values.kubeconfig }}
           - name: KUBECONFIG
             value: /etc/kubeconfig.yml
@@ -74,8 +76,6 @@ spec:
             - --bind-addr
             - "0.0.0.0:3000"
             - --disable-telemetry
-            - --auth
-            - "none"
             - --app-name
             - code-server-for-otvl
           volumeMounts:
