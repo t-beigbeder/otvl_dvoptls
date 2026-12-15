@@ -15,8 +15,12 @@ tcp:
     web-backend-service:
       loadBalancer:
         servers:
-          - address: "{{ cv.proxy.k8s_backends }}:80" 
+          {% for host in cv.proxy.k8s_backends -%}
+          - address: "{{ host }}:80" 
+          {% endfor %}
     webs-backend-service:
       loadBalancer:
         servers:
-          - address: "{{ cv.proxy.k8s_backends }}:443" 
+          {% for host in cv.proxy.k8s_backends -%}
+          - address: "{{ host }}:443" 
+          {% endfor %}

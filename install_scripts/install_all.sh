@@ -9,6 +9,9 @@ sd=`dirname $rp`
 update_etc_hosts() {
   # from /root/.config/otvl_vlts/etc_hosts with # tag_otvl_etc_hosts
   log running update_etc_hosts
+  cat /root/.config/otvl_vlts/etc_hosts | while read ip host ; do
+    echo $host $ip >> /home/debian/.config/.otvl/ext_hosts.yaml
+  done
   if [ "`grep tag_otvl_etc_hosts | /etc/hosts`" ] ; then
     return 0
   fi
