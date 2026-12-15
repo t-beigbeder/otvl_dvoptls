@@ -26,7 +26,7 @@ launch_poc_proxy() {
     err "error generating deploy time secrets"
     return 1
   fi
-  tofu apply # -auto-approve
+  tofu apply -auto-approve
 }
 
 assoc_float_ip_to_proxy() {
