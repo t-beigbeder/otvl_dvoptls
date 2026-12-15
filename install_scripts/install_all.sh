@@ -10,7 +10,9 @@ update_etc_hosts() {
   # from /root/.config/otvl_vlts/etc_hosts with # tag_otvl_etc_hosts
   log running update_etc_hosts
   cat /root/.config/otvl_vlts/etc_hosts | while read ip host ; do
-    echo $host $ip >> /home/debian/.config/.otvl/ext_hosts.yaml
+    if [ "$host" != "tag_otvl_etc_hosts" ] ; then
+      echo "${host}: ${ip}" >> /root/.config/otvl_vlts/ext_hosts.yaml
+    fi
   done
   if [ "`grep tag_otvl_etc_hosts /etc/hosts`" ] ; then
     return 0
@@ -23,6 +25,7 @@ update_etc_hosts() {
 install_dot() {
   cd $sd/../ansible && \
   cmd mkdir -p /root/.config/.otvl/.secrets /home/debian/.config/.otvl/.secrets && \
+  cmd cp /root/.config/otvl_vlts/ext_hosts.yaml /home/debian/.config/.otvl/ext_hosts.yaml && \ 
   get_secret ansible_vault_pass > /home/debian/.config/.otvl/.secrets/otvl_lops_an_vl.txt && \
   get_secret ghp_creds > /home/debian/.git-credentials && \
   get_secret k3s_token > /root/.config/.otvl/.secrets/k3s_token && \
