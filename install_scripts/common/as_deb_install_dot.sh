@@ -52,8 +52,8 @@ gen_ansible_group_vars() {
   for vk in `cat .config/.otvl/ci_env | cut -d= -f1 | sed -e 's/export //'` ; do
     echo "  $vk: `get_ci_val $vk`"
   done
-  cat .config/.otvl/ext_hosts.yaml
-  echo "private_itf: FIXME"
+  # cat .config/.otvl/ext_hosts.yaml
+  # echo "private_itf: FIXME"
 }
 
 as_deb_install_dot() {
