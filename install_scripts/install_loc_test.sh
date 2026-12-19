@@ -36,10 +36,17 @@ assoc_float_ip_to_proxy() {
   cmd ssh-keygen -f '/home/guest/.ssh/known_hosts' -R "$FIP"
 }
 
+destroy_test_proxy() {
+  log destroy_test_proxy
+  cd $vlrrd/tf/otvl/test
+  cmd tofu destroy -exclude module.compute.openstack_blockstorage_volume_v3.volumes
+}
+
 log $0 starting
 . $HOME/.osenvrc
 FIP="51.255.153.15"
 PXS="t-proxy"
-icmd "launch test proxy server" launch_test_proxy n
+icmd "launch test proxy servers" launch_test_proxy n
 icmd "associate floating IP $FIP to proxy server $PXS" assoc_float_ip_to_proxy n
+icmd "destroy test proxy servers" destroy_test_proxy n
 log $0 stopping
