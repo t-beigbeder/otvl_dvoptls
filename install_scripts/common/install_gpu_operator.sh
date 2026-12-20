@@ -17,7 +17,7 @@ cmd helm repo update && \
 cmd helm install --wait --generate-name \
     -n gpu-operator --create-namespace \
     nvidia/gpu-operator \
-    --version=v25.10.1 \
+    --version=v26.7.3 \
     --set driver.enabled=false \
     --set toolkit.enabled=false \
     --set toolkit.env[0].name=CONTAINERD_CONFIG \
