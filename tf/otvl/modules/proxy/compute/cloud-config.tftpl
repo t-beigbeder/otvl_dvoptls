@@ -75,7 +75,7 @@ write_files:
       rm -rf otvl_dvoptls && \
       git clone --single-branch --branch $CI_DOT_BRANCH $CI_DOT_REPO && \
       chmod 711 /root && chmod -R go+rX /root/locgit && \
-      curl -fL -o /tmp/vdasync.tgz https://github.com/t-beigbeder/vdasync/releases/download/v1.13.2/vdasync-linux-amd64-v1.13.2.tgz && \
+      curl -fL -o /tmp/vdasync.tgz https://github.com/t-beigbeder/vdasync/releases/download/v1.13.3/vdasync-linux-amd64-v1.13.3.tgz && \
       tar xf /tmp/vdasync.tgz -C /usr/local/bin && \
       mkdir -p /home/pocproxy7/.age /home/pocproxy7/eroot && \
       chmod 700 /home/pocproxy7/.age /home/pocproxy7/eroot && \
