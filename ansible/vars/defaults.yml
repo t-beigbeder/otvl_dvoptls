@@ -134,7 +134,7 @@ dv:
     # kubeconfig: true
   ows_build: false
   ows_apache_image: "ows-apache:1.3"
-  ows_sync_image: "ows-sync:1.4"
+  ows_sync_image: "ows-sync:1.5"
   ows:
     ssh:
       user: build-user
