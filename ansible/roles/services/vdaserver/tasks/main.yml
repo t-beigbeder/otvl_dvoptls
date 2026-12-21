@@ -86,4 +86,26 @@
         daemon_reload: yes
   when: vdats_config.changed
 
+- name: "Create vdaowserver systemd service file"
+  template:
+    src: systemd/vdaowserver.service
+    dest: /etc/systemd/system/vdaowserver.service
+    owner: root
+    group: root
+    mode: 0644
+  register: vdaows_config
+
+- name: Create and run systemd service for vdaowserver
+  block:
+    - name: Enable vdaowserver systemd service
+      systemd:
+        name: "vdaowserver"
+        enabled: yes
+    - name: Restart vdaowserver systemd service
+      systemd:
+        name: "vdaowserver"
+        state: restarted
+        daemon_reload: yes
+  when: vdaows_config.changed
+
 ###

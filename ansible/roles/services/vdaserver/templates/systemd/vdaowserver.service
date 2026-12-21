@@ -1,0 +1,12 @@
+[Unit]
+Description=vdaowserver
+After=network.target local-fs.target
+
+[Service]
+User={{ cv.vdasync.user }}
+ExecStart=/usr/local/bin/vdaserver -host {{ cv.vdasync.owserver_fqdn }} -port {{ cv.vdasync.owserver_port }} -log stderr -level INFO -notls
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
