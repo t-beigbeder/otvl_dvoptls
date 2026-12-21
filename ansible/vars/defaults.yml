@@ -67,8 +67,8 @@ dv:
     release_url: "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_amd64.tar.gz"
     sha: "f2e544f0d445b084085cedde63385810ad28713edecbc6f37969bceb7f407b34"
   vdasync:
-    release_url: "https://github.com/t-beigbeder/vdasync/releases/download/v1.12.1/vdasync-linux-amd64-v1.12.1.tgz"
-    sha: "0630f7e42bf056d7dfb29858b25a3f36246caed21b0e76f1a206ee7a59addc12"
+    release_url: "https://github.com/t-beigbeder/vdasync/releases/download/v1.13.2/vdasync-linux-amd64-v1.13.2.tgz"
+    sha: "sha256:1fcc410a9421370f249e3cdc02552ac988205e1f133bb5c0d622a61f67665364"
     server_fqdn: vdaserver.example.com
     server_port: 443
     tserver_fqdn: vdatserver.example.com
@@ -134,7 +134,7 @@ dv:
     # kubeconfig: true
   ows_build: false
   ows_apache_image: "ows-apache:1.3"
-  ows_sync_image: "ows-sync:1.5"
+  ows_sync_image: "ows-sync:1.5.1"
   ows:
     ssh:
       user: build-user
