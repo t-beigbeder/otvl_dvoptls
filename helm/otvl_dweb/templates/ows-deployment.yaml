@@ -56,6 +56,8 @@ spec:
             value: /configmap/sprik
           - name: OWS_SYNC_SREPO
             value: {{ .Values.srepo }}
+          - name: OWS_VDASYNC_SRC
+            value: {{ .Values.svda }}
           - name: OWS_INGRESS_HOST
             value: {{ include "otvl-ows-ingress-hostname" . }}
           - name: OWS_PERIOD_SECONDS

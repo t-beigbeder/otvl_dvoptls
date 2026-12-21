@@ -91,11 +91,21 @@ export_site() {
   return $?
 }
 
-sync_from_server() {
+ssh_sync_from_server() {
   log sync_from_server starting
   cmd cd $OWS_EXPORT_SITE/current && \
   cmd mkdir -p 5a7 && \
   cmd rsync -e "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -i $HOME/.ssh/id_ows_sync_dec" -a -i --delete $OWS_SYNC_SREPO/ $OWS_EXPORT_SITE/current/5a7 > $HOME/.sstatus && \
+  cmd cat $HOME/.sstatus && \
+  true
+  return $?
+}
+
+sync_from_server() {
+  log sync_from_server starting
+  cmd cd $OWS_EXPORT_SITE/current && \
+  cmd mkdir -p 5a7 && \
+  cmd vdasync -log stdout -rm -noug -source $OWS_VDASYNC_SRC -target $OWS_EXPORT_SITE/current/5a7 > $HOME/.sstatus && \
   cmd cat $HOME/.sstatus && \
   true
   return $?

@@ -149,6 +149,7 @@ dv:
 #    grepo: https://github.com/repo_for_site
 #    gbranch: br
 #    srepo: ssh-user@ssh-host:/path/to/5a7
+#    svda: dss://ssh-host:1234/path/to/5a7
 ###
   awf_post:
     skip_hdeploy: true
