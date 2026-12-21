@@ -68,7 +68,7 @@ dv:
     sha: "f2e544f0d445b084085cedde63385810ad28713edecbc6f37969bceb7f407b34"
   vdasync:
     release_url: "https://github.com/t-beigbeder/vdasync/releases/download/v1.13.2/vdasync-linux-amd64-v1.13.2.tgz"
-    sha: "sha256:1fcc410a9421370f249e3cdc02552ac988205e1f133bb5c0d622a61f67665364"
+    sha: "1fcc410a9421370f249e3cdc02552ac988205e1f133bb5c0d622a61f67665364"
     server_fqdn: vdaserver.example.com
     server_port: 443
     tserver_fqdn: vdatserver.example.com
