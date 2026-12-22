@@ -85,7 +85,7 @@ upd_fstab_and_mount() {
       return 0
     fi
     vuid=`blkid -o value /dev/${vdk}1 | head -1`
-    echo "UUID=$vuid /$vmdir ext4 defaults 0 0" >> /etc/fstab && \
+    echo "UUID=$vuid /$vmdir ext4 defaults 0 1" >> /etc/fstab && \
     cmd systemctl daemon-reload && \
     cmd mount /$vmdir && \
     true
@@ -107,30 +107,19 @@ create_loi() {
     return $vst
 }
 
-declare_loi() {
+declare_and_mount_loi() {
     vloi=$1
     vnbg=$2
     vmnt=$3
     if [ "`grep "/$vmdir/$vloi $vmnt" /etc/fstab`" ] ; then
-        log declare_loi: mount $vmt already declared in /etc/fstab
+        log declare_and_mount_loi: mount $vmt already declared in /etc/fstab
         return 0
     fi
-    echo "/$vmdir/$vloi $vmnt auto loop 0 0" >> /etc/fstab && \
+    echo "/$vmdir/$vloi $vmnt auto loop 0 1" >> /etc/fstab && \
     cmd mkdir -p $vmnt && \
     cmd systemctl daemon-reload && \
+    cmd mount $vmnt && \
     true
-}
-
-mount_loi() {
-    vloi=$1
-    vnbg=$2
-    vmnt=$3
-    cmd findmnt $vmnt
-    if [ $? -eq 0 ] ; then
-        log mount_loi: mount $vmnt already done
-        return 0
-    fi
-    cmd mount $vmnt
 }
 
 vout=/tmp/out$$.txt
@@ -149,7 +138,6 @@ cmd run_mkfs $vout && \
 cmd mkdir -p /$vmdir && \
 cmd upd_fstab_and_mount $vout && \
 cmd create_loi $* && \
-cmd declare_loi $* && \
-cmd mount_loi $* && \
+cmd declare_and_mount_loi $* && \
 true || fat $0 failed
 log $0 stopping
