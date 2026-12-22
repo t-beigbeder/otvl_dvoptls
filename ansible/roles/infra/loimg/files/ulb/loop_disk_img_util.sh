@@ -99,7 +99,7 @@ create_loi() {
         log create_loi: /$vmdir/$vloi already created
         return 0
     fi
-    cmd fallocate -l ${vnbg}GB /$vmdir/$vloi && \
+    cmd fallocate -l ${vnbg}G /$vmdir/$vloi && \
     cmd time mkfs.ext4 -q -b 1024 -i 1024 -I 128 /$vmdir/$vloi && \
     true
     vst=$?
