@@ -1,0 +1,17 @@
+- name: "Create /usr/local/bin utilities shell scripts for loop disk images"
+  copy:
+    src: "ulb/{{ item }}"
+    dest: "/usr/local/bin/{{ item }}"
+    mode: 0755
+  loop:
+    - loop_disk_img_util.sh
+
+- name: "Test command"
+  block:
+  - debug: "Test debug"
+  - command:
+      cmd: loop_disk_img_util.sh
+    register: ldiu
+  - debug: var=ldiu.cmd
+  - debug: var=ldiu.stderr_lines
+  - debug: var=ldiu.stdout_lines 

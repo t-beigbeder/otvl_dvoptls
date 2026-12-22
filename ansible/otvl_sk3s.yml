@@ -46,6 +46,13 @@
       when: otvl_meta.vda_server | default(false)
   tags: vda
 
+- hosts: loimg_group
+  gather_facts: False
+  become: true
+  roles:
+    - role: roles/infra/loimg
+  tags: loi
+
 - hosts: docker_run_group
   gather_facts: False
   become: true
