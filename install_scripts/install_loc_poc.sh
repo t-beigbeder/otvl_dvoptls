@@ -20,7 +20,7 @@ gen_dt_secrets() {
 
 launch_poc_proxy() {
   log launch_poc_proxy
-  cd $vlrrd/tf/poc/proxy
+  cd $vlrrd/tf/poc
   gen_dt_secrets
   if [ $? -ne 0 ] ; then
     err "error generating deploy time secrets"
@@ -38,16 +38,16 @@ assoc_float_ip_to_proxy() {
 
 destroy_poc_proxy() {
   log destroy_poc_proxy
-  cd $vlrrd/tf/poc/proxy
+  cd $vlrrd/tf/poc
   cmd tofu destroy -exclude module.compute.openstack_blockstorage_volume_v3.volumes
 }
 
 log $0 starting
 . $HOME/.osenvrc
-FIP="141.94.116.173"
-PXS="poc-proxy"
-icmd "launch poc proxy servers" launch_poc_proxy n
+. $vlrrd/tf/poc/install_loc.rc
+log "floating IP $FIP for proxy server $PXS"
+icmd "launch poc servers" launch_poc_proxy n
 icmd "associate floating IP $FIP to proxy server $PXS" assoc_float_ip_to_proxy n
-icmd "destroy poc proxy servers" destroy_poc_proxy n
+icmd "destroy poc servers" destroy_poc_proxy n
 
 log $0 stopping

@@ -44,8 +44,8 @@ destroy_test_proxy() {
 
 log $0 starting
 . $HOME/.osenvrc
-FIP="51.255.153.15"
-PXS="t-proxy"
+. $vlrrd/tf/otvl/test/install_loc.rc
+log "floating IP $FIP for proxy server $PXS"
 icmd "launch test proxy servers" launch_test_proxy n
 icmd "associate floating IP $FIP to proxy server $PXS" assoc_float_ip_to_proxy n
 icmd "destroy test proxy servers" destroy_test_proxy n
