@@ -1,3 +1,10 @@
+- name: "Install parted"
+  ansible.builtin.apt:
+    pkg:
+      - parted
+    install_recommends: no
+    state: present
+
 - name: "Create /usr/local/bin utilities shell scripts for loop disk images"
   copy:
     src: "ulb/{{ item }}"
