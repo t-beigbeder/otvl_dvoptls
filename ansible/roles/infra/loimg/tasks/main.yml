@@ -1,7 +1,8 @@
-- name: "Install parted"
+- name: "Install parted and time"
   ansible.builtin.apt:
     pkg:
       - parted
+      - time
     install_recommends: no
     state: present
 
@@ -15,9 +16,9 @@
 
 - name: "Not displayed: test command"
   block:
-  - debug: msg="Run loop_disk_img_util.sh"
+  - debug: msg="Run loop_disk_img_util.sh {{ cv.lo_imgs[ansible_hostname].path }} {{ cv.lo_imgs[ansible_hostname].gnb }} {{ cv.lo_imgs[ansible_hostname].mount }}"
   - shell:
-      cmd: loop_disk_img_util.sh
+      cmd: loop_disk_img_util.sh {{ cv.lo_imgs[ansible_hostname].path }} {{ cv.lo_imgs[ansible_hostname].gnb }} {{ cv.lo_imgs[ansible_hostname].mount }}
     register: ldiu
   - debug: var=ldiu.cmd
   - debug: var=ldiu.stderr_lines
