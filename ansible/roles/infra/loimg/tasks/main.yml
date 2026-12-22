@@ -6,10 +6,10 @@
   loop:
     - loop_disk_img_util.sh
 
-- name: "Test command"
+- name: "Not displayed: test command"
   block:
-  - debug: "Test debug"
-  - command:
+  - debug: msg="Run loop_disk_img_util.sh"
+  - shell:
       cmd: loop_disk_img_util.sh
     register: ldiu
   - debug: var=ldiu.cmd
