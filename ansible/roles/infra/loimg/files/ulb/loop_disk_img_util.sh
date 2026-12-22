@@ -99,7 +99,7 @@ create_loi() {
         log create_loi: /$vmdir/$vloi already created
         return 0
     fi
-    cmd time dd if=/dev/zero of=/$vmdir/$vloi bs=1G count=$vnbg && \
+    cmd fallocate -l ${vnbg}GB /$vmdir/$vloi && \
     cmd time mkfs.ext4 -q -b 1024 -i 1024 -I 128 /$vmdir/$vloi && \
     true
     vst=$?
@@ -115,10 +115,11 @@ declare_and_mount_loi() {
         log declare_and_mount_loi: mount $vmt already declared in /etc/fstab
         return 0
     fi
-    echo "/$vmdir/$vloi $vmnt auto loop 0 1" >> /etc/fstab && \
+    echo "/$vmdir/$vloi $vmnt auto loop 0 0" >> /etc/fstab && \
     cmd mkdir -p $vmnt && \
     cmd systemctl daemon-reload && \
     cmd mount $vmnt && \
+    cmd chmod go+rwX $vmnt && \
     true
 }
 

@@ -23,3 +23,17 @@
   - debug: var=ldiu.cmd
   - debug: var=ldiu.stderr_lines
   - debug: var=ldiu.stdout_lines 
+
+
+- name: "Install vdasync utilities on {{ ansible_hostname }}"
+  include_role:
+    name: commons
+    tasks_from: install_from_ghr
+  vars:
+    url: "{{ cv.vdasync.release_url }}"
+    tgz_name: "vdasync.2.tgz"
+    sha: "{{ cv.vdasync.sha }}"
+    dir_content: true
+    binary_name: "vdasync"
+    binary_path: "."
+    dest_dir_content: "/usr/local/bin"
