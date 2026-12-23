@@ -124,7 +124,7 @@ declare_and_mount_loi() {
 }
 
 vout=/tmp/out$$.txt
-vmdir=data_loi
+vmdir=data_loop_imgs
 log $0 starting $*
 vloi=$1
 vnbg=$2
