@@ -119,7 +119,8 @@ declare_and_mount_loi() {
     cmd mkdir -p $vmnt && \
     cmd systemctl daemon-reload && \
     cmd mount $vmnt && \
-    cmd chmod go+rwX $vmnt && \
+    cmd mkdir -p $vmnt/data && \
+    cmd chmod go+rwX $vmnt/data && \
     true
 }
 
